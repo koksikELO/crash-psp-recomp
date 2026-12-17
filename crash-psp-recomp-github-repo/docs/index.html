@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash PSP Recomp Launcher</title>
+<meta name="description" content="Unofficial Windows launcher for running Crash of the Titans and Crash: Mind over Mutant (PSP) natively through psprecomp static recompilation. Experimental.">
+<meta property="og:title" content="Crash PSP Recomp Launcher">
+<meta property="og:description" content="Experimental Windows launcher for native PSP recompilation of two Crash games. Themed UI, graphics settings, cheats, Discord Rich Presence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0c1030;--panel:#161f4c;--blue:#243e8e;--orange:#ff8c0a;--green:#46dc78;--red:#eb3428;--text:#e8ecff;--mute:#9fb0ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--orange)}
+.hero{position:relative;padding:72px 20px 84px;text-align:center;background:linear-gradient(120deg,#0c1034,#2c4ebb);overflow:hidden}
+.orb{position:absolute;bottom:-30px;border-radius:50%;background:var(--orange);opacity:.35;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-520px);opacity:0}}
+h1{margin:0;font:italic 900 clamp(56px,14vw,128px)/1 "Segoe UI Black","Arial Black",sans-serif;color:var(--orange);-webkit-text-stroke:6px #08081c;paint-order:stroke fill;position:relative;display:inline-block;letter-spacing:2px}
+h1::after{content:"CRASH";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) -150% 0/60% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{to{background-position:260% 0}}
+.sub{font-size:clamp(16px,3vw,22px);letter-spacing:.35em;color:var(--mute);margin:6px 0 28px;text-transform:uppercase}
+.btn{display:inline-block;margin:6px;padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none;color:#fff;background:var(--blue);transition:transform .15s,background .25s,box-shadow .25s}
+.btn:hover{background:#ee700a;transform:translateY(-3px) scale(1.03);box-shadow:0 10px 24px rgba(255,140,10,.35)}
+.btn.main{background:var(--orange);color:#111}
+.btn.main:hover{background:var(--green)}
+main{max-width:980px;margin:0 auto;padding:0 20px 60px}
+.warn{margin:-36px auto 36px;max-width:860px;position:relative;background:#2a1b10;border:2px solid var(--orange);border-radius:14px;padding:16px 20px}
+.warn b{color:var(--orange)}
+h2{font-size:28px;margin:48px 0 16px;color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--panel);border-radius:14px;padding:18px;border:1px solid #2b3a80;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--orange)}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+ol{counter-reset:s;list-style:none;padding:0}
+ol li{counter-increment:s;position:relative;background:var(--panel);border-radius:12px;padding:14px 16px 14px 62px;margin:10px 0}
+ol li::before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--orange);color:#111;font-weight:800;display:grid;place-items:center}
+code{background:#0a0e2a;padding:2px 7px;border-radius:6px;color:#ffc27a}
+footer{border-top:1px solid #2b3a80;padding:26px 20px;text-align:center;color:var(--mute);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div id="orbs"></div>
+  <h1>CRASH</h1>
+  <div class="sub">PSP Recomp Launcher</div>
+  <a class="btn main" id="dl" href="#">Download for Windows</a>
+  <a class="btn" id="gh" href="#">View on GitHub</a>
+</header>
+
+<main>
+  <div class="warn"><b>Honest status: experimental.</b> The toolkit underneath (psprecomp) is alpha. Retail games recompile and start, but <b>neither game renders yet</b>. This launcher automates the pipeline and its bring-up; it does not magically make the games playable. Windows only. There is no Android version.</div>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>One-click pipeline</h3><p>Downloads its own portable compiler and CMake on first run, then inspects, extracts, recompiles, builds and launches. No Git or Visual Studio needed.</p></div>
+    <div class="card"><h3>Graphics settings</h3><p>Window resolution presets, plus FXAA-style and SMAA-style anti-aliasing and an FSR-style upscaler (CPU lookalikes, not the original shaders).</p></div>
+    <div class="card"><h3>Cheats and controls</h3><p>CWCheat-format cheat menu and keyboard/Xbox controller mapping from the toolkit.</p></div>
+    <div class="card"><h3>Discord Rich Presence</h3><p>Guided setup, test button, and an elapsed-time “Playing” status.</p></div>
+  </div>
+
+  <h2>Quick start</h2>
+  <ol>
+    <li>Download the zip from <a id="rel" href="#">Releases</a> and extract it anywhere.</li>
+    <li>Dump the decrypted <code>EBOOT.BIN</code> of each game <b>from your own copy</b> in PPSSPP (right-click the game, Dev tools, Dump decrypted EBOOT.BIN).</li>
+    <li>Double-click <code>Launch.bat</code>. Click <b>1 Toolkit</b> (about 300 MB downloaded once).</li>
+    <li>Per game, run <b>2 Inspect</b>, <b>3 Extract data</b>, <b>4 Emit C</b>, <b>5 Build</b>, then <b>Play</b>.</li>
+    <li>If something fails, the log pane shows the exact command and error. Open an issue with the log.</li>
+  </ol>
+
+  <h2>Legal</h2>
+  <p>You must own the games. This project ships <b>no game data, keys or Activision artwork</b> and never downloads any. It is an unofficial fan project, not affiliated with or endorsed by Activision. Crash Bandicoot and related names are trademarks of Activision Publishing, Inc. Built on <a href="https://github.com/sp00nznet/psprecomp">psprecomp</a> by sp00nznet (MIT).</p>
+</main>
+<footer>Unofficial fan project · MIT licensed · Made with orange fur and questionable crates</footer>
+
+<script>
+(function(){
+  var o=document.getElementById('orbs');
+  for(var i=0;i<18;i++){var d=document.createElement('span');d.className='orb';
+    var s=6+Math.random()*16;d.style.cssText='left:'+Math.random()*100+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(6+Math.random()*8)+'s;animation-delay:-'+Math.random()*10+'s';o.appendChild(d);}
+  // work out the repo from the Pages address: https://USER.github.io/REPO/
+  var h=location.hostname,repo='';
+  if(h.slice(-10)==='.github.io'){var u=h.split('.')[0],r=location.pathname.split('/')[1]||(u+'.github.io');repo='https://github.com/'+u+'/'+r;}
+  if(repo){['gh'].forEach(function(id){document.getElementById(id).href=repo;});
+    document.getElementById('dl').href=repo+'/releases/latest';document.getElementById('rel').href=repo+'/releases/latest';}
+  else{['gh','dl','rel'].forEach(function(id){document.getElementById(id).href='https://github.com/';});}
+})();
+</script>
+</body>
+</html>

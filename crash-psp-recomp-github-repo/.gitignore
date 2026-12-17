@@ -1,0 +1,15 @@
+# never commit game data, dumps, keys or personal settings
+work/
+tools/
+psprecomp/
+launcher.json
+*.elf
+*.iso
+*.cso
+*.BIN
+*.bin
+*.prx
+cheats*.ini
+cheats_active.txt
+discid.txt
+discord_art_*.png
