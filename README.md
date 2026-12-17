@@ -62,7 +62,7 @@ Compatibility may vary depending on the target platform and build.
 
 Found a bug or encountered an issue?
 
-get on my discord 
+get on my discord https://discord.gg/K9ZseqVzV
 
 - Which game you're playing.
 - Your operating system and hardware.
